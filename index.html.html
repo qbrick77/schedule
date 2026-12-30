@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Culture Crunch">
+<meta name="theme-color" content="#2f7a4d">
+<title>Culture Crunch</title>
+<script>
+// ▼▼▼ Apps Script 배포 후 받은 웹 앱 URL을 따옴표 안에 붙여넣으세요. ▼▼▼
+const API_URL = "https://script.google.com/macros/s/AKfycbx_rX7tYlHMb7hhP1_4-f1X7qUs5jF81WJ8lAKqJhrp1IchQonHmoMmLWK_KjLDZQKb_g/exec";
+// ▲▲▲ 비워두면 예시 데이터로 미리보기만 됩니다. ▲▲▲
+</script>
+<style>
+:root{--g:#2f7a4d;--gd:#1d4a2e;--lime:#a9d67c;--mint:#f1fbe6;--ink:#22302a;--sub:#5f6d65;--line:#e3e7df;--bg:#f8ebe1;
+--녹화:#2b8a52;--녹음:#2f6fc4;--생방:#d23f36;--방송없음:#7b827d;--완료:#aad97c;--기타:#7b4fa3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;min-height:100dvh;
+background:var(--bg) linear-gradient(rgba(190,130,95,.09) 1px,transparent 1px) 0 0/44px 44px;}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1.5px solid #cfd8cd;background:#fff;border-radius:12px;min-height:46px;padding:0 14px;font-weight:600}
+button.main{background:var(--g);border-color:var(--g);color:#fff}
+button.del{color:#b8322a}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--lime);outline-offset:1px}
+[hidden]{display:none!important}
+header{background:var(--g);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:8px}
+header h1{font-size:18px;margin:0;flex:1}
+header h1 span{color:#c9f09f}
+#login h1 span{color:var(--g)}
+header h1{white-space:nowrap}
+header button,header .who{white-space:nowrap}
+header .who{overflow:hidden;text-overflow:ellipsis;font-size:13px}
+header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:36px;padding:0 10px;font-size:13px}
+.note{background:#fff2c9;padding:8px 14px;font-size:14px}
+main{max-width:1240px;margin:0 auto;padding:12px 8px calc(20px + env(safe-area-inset-bottom));display:grid;gap:20px}
+.bar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.bar h2{font-size:22px;margin:0;flex:1;color:var(--gd)}
+.bar button{min-width:46px;padding:0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 2px 10px;font-size:14px}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:13px;height:13px;border-radius:4px;background:var(--c)}
+.cal{background:#fff;border-radius:22px 6px 22px 6px;overflow:hidden;box-shadow:0 2px 10px rgba(120,80,50,.13)}
+.week,.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.625fr))}
+.week{background:var(--mint);color:var(--gd);font-weight:600}
+.week span{text-align:center;font-size:13px;padding:7px 0}
+.week span:nth-child(7),.sun .n{color:#c0392f}
+.week span:nth-child(6),.sat .n{color:#2f66b0}
+.day{border:0;border-top:1px solid var(--line);border-radius:0;background:none;min-height:max(94px,calc((100dvh - 250px)/6));padding:4px 2px;display:flex;flex-direction:column;gap:3px;text-align:left;justify-content:flex-start;min-width:0;font-weight:400}
+.day .n{font-size:14px;line-height:22px;min-width:22px;text-align:center;border-radius:11px;padding:0 4px;align-self:flex-start}
+.day.out{opacity:.35}
+.day.off{background:#f0f1ef}
+.day.today .n{background:var(--gd);color:#fff;font-weight:700}
+.day:nth-child(7n+6){border-left:1.5px solid #cfdcc4}
+.day.sat:not(.off),.day.sun:not(.off){background:#fbfcf7}
+.day.sel{box-shadow:inset 0 0 0 2.5px var(--lime)}
+.chip{background:var(--c);color:var(--t,#fff);border-radius:5px;padding:2px 3px;font-size:11px;line-height:1.3;overflow:hidden;white-space:nowrap;text-align:center}
+.chip b{display:block}
+.chip em{display:none;font-style:normal}
+.dense .chip time{display:none}
+.more{font-size:11px;color:var(--sub);text-align:center;line-height:1.2}
+.dayhead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dayhead h2{margin:0;font-size:20px;flex:1;color:var(--gd)}
+.item{background:#fff;border:1px solid var(--line);border-radius:18px 5px 18px 5px;padding:13px 14px;margin-bottom:10px}
+.top{display:flex;align-items:center;gap:9px}
+.tag{background:var(--c);color:var(--t,#fff);border-radius:20px;padding:2px 11px;font-size:14px;font-weight:700}
+.top time{font-size:18px;font-weight:700}
+.item p{margin:7px 0 10px;font-size:17px;white-space:pre-wrap}
+.item>button{width:100%;background:var(--mint);border-color:#cfe6b6;color:var(--gd)}
+.item dl{margin:12px 0;display:grid;gap:9px}
+.item dt{font-size:13px;color:var(--g);font-weight:700}
+.item dd{margin:0;white-space:pre-wrap}
+.row{display:flex;gap:8px}
+.row>*{flex:1;min-width:0}
+.dayhead .x{padding:0 12px}
+.empty{color:var(--sub);padding:16px 2px;margin:0}
+dialog{border:0;border-radius:20px;padding:0;width:min(520px,calc(100vw - 20px));max-height:calc(100dvh - 24px);color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(25,45,32,.5)}
+dialog form,.in{padding:18px 16px 14px;display:grid;gap:15px}
+dialog form h2,.in h2{margin:0;font-size:20px;color:var(--gd)}
+#sheet{margin:auto auto 0;width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:18px 14px calc(14px + env(safe-area-inset-bottom));max-height:86dvh;background:#fdf8f3}
+label,fieldset{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--gd)}
+fieldset{border:0;padding:0;margin:0}
+legend{padding:0;margin-bottom:5px}
+input,select,textarea{color:var(--ink);font-size:16px;font-weight:400;width:100%;border:1.5px solid #c8d1c7;border-radius:12px;padding:10px 11px;background:#fff;min-width:0;min-height:46px}
+textarea{resize:vertical;display:block}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:46px;border:1.5px solid #cfd8cd;border-radius:12px;font-size:15px;color:var(--ink)}
+.seg input:checked+span{background:var(--c,var(--g));border-color:var(--c,var(--g));color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--lime)}
+.seg.etc{margin-top:6px}
+#etcBox{display:grid;gap:8px;margin-top:8px}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{min-height:38px;padding:0 12px;font-size:14px;font-weight:500;color:#5d3a7e;background:#f5effa;border-color:#dccbe9}
+.times{align-items:end}
+#addEnd{border-style:dashed;color:var(--g);font-size:14px;padding:0 6px}
+.checks{display:flex;flex-wrap:wrap;gap:4px 16px}
+.checks label{display:flex;align-items:center;gap:7px;color:var(--ink);min-height:36px;font-size:15px}
+.checks input{width:21px;height:21px;min-height:0;accent-color:var(--g)}
+.err{color:#b8322a;font-size:14px;margin:0;font-weight:600}
+#out{height:min(290px,38dvh);line-height:1.55}
+.foot{position:sticky;bottom:0;background:#fff;padding:8px 0 4px}
+#login{max-width:350px;margin:16vh auto 0;padding:26px 22px;display:grid;gap:16px;background:#fff;border-radius:30px 8px 30px 8px;box-shadow:0 2px 14px rgba(120,80,50,.15);width:calc(100vw - 32px)}
+#login h1{margin:0;font-size:24px;color:var(--gd)}
+#toast{position:fixed;inset:auto auto calc(26px + env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);background:var(--gd);color:#fff;border-radius:12px;padding:11px 18px;font-size:15px;width:max-content;max-width:90vw;border:0;margin:0}
+.tag.soft,.legend i.soft{background:#fbe3e0;color:#b02c24;box-shadow:inset 0 0 0 1px #eeb4ae}
+.item p b.no{color:#b02c24}
+.item.gone{opacity:.65}
+.top+p+p{margin-top:-4px}
+.dense .chip.live time{display:block}
+.chip time{overflow:hidden;text-overflow:clip}
+.legend i.plan{background:#d3ead9;box-shadow:inset 0 0 0 1px #9ccbab}
+.chip.plan,.tag.plan{background:#e2f2e6;color:#1f6b3d}
+.chip.past,.tag.past,.legend i.past{background:#e0e3e0;color:#58605b;box-shadow:none}
+.top small{color:var(--sub);font-size:13px}
+.fin2 small{color:var(--sub);font-weight:400}
+.chip.soft{background:#fbe3e0;color:#b02c24}
+.chip.need,.tag.need{background:#fff;color:#2459a8;box-shadow:inset 0 0 0 1.5px #7fa6dc}
+.legend i.need{background:#fff;box-shadow:inset 0 0 0 2px #7fa6dc}
+.item.auto{background:#fffdf6}
+.item small{color:var(--sub);font-size:14px}
+.item p.air{font-size:15px;margin:-4px 0 10px;color:var(--sub)}
+.item p.air b{color:var(--gd)}
+.item>button.fin{background:var(--g);color:#fff;border-color:var(--g);margin-bottom:8px}
+.item>button.undo{background:#fff;color:var(--sub);border-color:#cfd8cd;margin-bottom:8px}
+.mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.mini i{font-style:normal;font-size:12px;color:var(--sub)}
+.mini button{padding:0;min-height:42px;border-radius:9px;border-width:1px;font-weight:500;font-size:15px;line-height:1.1}
+.mini button small{display:block;font-size:10px;color:var(--sub)}
+.mini .taken{background:#e6e8e5;border-color:#e6e8e5;cursor:not-allowed}
+.mini .taken *{color:#7a817c!important}
+.mini .taken .n{text-decoration:line-through}
+.airsum small{color:var(--sub)}
+.mini [aria-pressed=true]{background:var(--g);border-color:var(--g)}
+.mini [aria-pressed=true] *{color:#fff}
+.airnav{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.airnav b{flex:1;text-align:center;font-size:20px;color:var(--gd)}
+.airnav button{min-height:42px;padding:0 16px}
+.airsum{text-align:center;margin-top:9px;color:var(--ink);font-size:15px}
+.airsum b{font-size:17px;color:var(--gd)}
+.airsum small{display:block;font-weight:400}
+legend small{font-weight:400;color:var(--sub)}
+.fin2{display:flex;align-items:center;gap:8px;font-size:16px;margin-top:8px;color:var(--ink)}
+.fin2 input{width:22px;height:22px;min-height:0;accent-color:var(--g)}
+.chip s{text-decoration:none}
+.day{position:relative}
+.dot{position:absolute;top:7px;right:5px;width:10px;height:10px;border-radius:50%;background:#ff8a00}
+.chip.blink{box-shadow:0 0 0 2px #ff8a00}
+.blink{animation:bl 1.1s ease-in-out infinite}
+@keyframes bl{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}}
+#alarm{display:block;width:calc(100% - 20px);max-width:1208px;margin:10px auto 0;background:#fff1dc;border-color:#ff8a00;color:#8a4300}
+.new{background:#ff8a00;color:#2b1600;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700}
+.chg{background:#fff4e3;border-radius:10px;padding:7px 10px;font-size:15px}
+del{color:var(--sub)}
+#newsList{display:grid;gap:8px}
+#newsList button{text-align:left;display:grid;gap:3px;padding:11px 13px;font-weight:400;height:auto}
+#newsList small{color:var(--sub);font-size:14px}
+.sat .chip s,.sun .chip s{display:none}
+@media(max-width:899px){.sat .chip,.sun .chip{font-size:10.5px;padding:2px 1px}.sat,.sun{padding-left:1px;padding-right:1px}.dot{top:4px;right:3px}}
+.fixrow{margin-bottom:8px}
+#helpWho{margin:-8px 0 0;color:var(--sub);font-size:15px}
+#helpList{display:grid;gap:8px}
+#helpList details{border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+#helpList summary{padding:12px 14px;font-weight:700;color:var(--gd);cursor:pointer}
+#helpList details[open] summary{background:var(--mint)}
+#helpList details>div{padding:10px 14px 12px;font-size:16px}
+#helpList ol,#helpList ul{margin:0;padding-left:20px;display:grid;gap:6px}
+#helpList p{margin:0 0 6px}
+#helpList ol+p{margin:8px 0 0}
+.hc{display:grid;grid-template-columns:76px 1fr;gap:7px 11px;align-items:center}
+.hc .chip{text-align:center;font-size:13px;padding:3px 2px}
+@media(max-width:480px){header{gap:6px;padding-left:12px;padding-right:12px}header .who{display:none}header button{padding:0 8px;font-size:12.5px}}
+#tour{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;background:transparent;border-radius:0;overflow:hidden}
+#tour::backdrop{background:transparent}
+#spot{position:fixed;border-radius:14px;box-shadow:0 0 0 3px #ffb347,0 0 0 9999px rgba(15,28,20,.72);transition:left .25s,top .25s,width .25s,height .25s;pointer-events:none}
+#spot.none{box-shadow:0 0 0 9999px rgba(15,28,20,.72)}
+#tip{position:fixed;width:min(340px,calc(100vw - 20px));background:#fff;border-radius:18px;padding:17px 17px 13px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+#tip h2{margin:0 0 5px;font-size:19px;color:var(--gd)}
+#tip p{margin:0 0 13px;font-size:16px}
+.tipfoot{display:flex;align-items:center;gap:7px}
+.tipfoot span{flex:1;text-align:center;color:var(--sub);font-size:14px;white-space:nowrap}
+.tipfoot button{min-height:42px;padding:0 13px;white-space:nowrap}
+#tipSkip{border-color:transparent;color:var(--sub);padding:0 4px}
+#arrow{position:absolute;width:0;height:0;margin-left:-11px;border:11px solid transparent}
+#arrow.up{top:-21px;border-bottom-color:#fff}
+#arrow.down{bottom:-21px;border-top-color:#fff}
+@media(prefers-reduced-motion:reduce){#spot{transition:none}}
+#panel{display:none}
+@media(min-width:900px){
+main{grid-template-columns:minmax(0,1.9fr) minmax(330px,1fr);align-items:start;padding:18px 16px}
+#panel{display:block}
+.day{min-height:112px;padding:5px}
+.chip{text-align:left;font-size:13px;padding:2px 6px;text-overflow:ellipsis}
+.chip b,.chip em{display:inline}
+.dense .chip time,.dense .chip.live time{display:inline}
+.more{text-align:left;font-size:12px}
+}
+</style>
+</head>
+<body>
+<form id="login" hidden>
+  <h1>Culture <span>Crunch</span></h1>
+  <label>개인코드<input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+  <p class="err" id="loginErr" hidden></p>
+  <button class="main">들어가기</button>
+</form>
+
+<div id="app" hidden>
+  <header><h1>Culture <span>Crunch</span></h1><span class="who" id="who"></span><button id="helpBtn">사용법</button><button id="reload">새로고침</button><button id="logout">나가기</button></header>
+  <div class="note" id="note" hidden></div>
+  <button id="alarm" hidden></button>
+  <main>
+    <section>
+      <div class="bar"><h2 id="title"></h2><button id="todayBtn">오늘</button><button id="prev" aria-label="이전 달">◀</button><button id="next" aria-label="다음 달">▶</button></div>
+      <div class="legend" id="legend"></div>
+      <div class="cal"><div class="week"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div><div class="grid" id="grid"></div></div>
+    </section>
+    <section id="panel"></section>
+  </main>
+</div>
+
+<dialog id="sheet"></dialog>
+<dialog id="edit"><form id="editForm" novalidate></form></dialog>
+<dialog id="notice"><div class="in">
+  <h2>공지 문구</h2>
+  <div class="seg" id="range"></div>
+  <div class="checks" id="checks"></div>
+  <textarea id="out" aria-label="공지 문구. 바로 고칠 수 있습니다"></textarea>
+  <div class="row foot"><button id="closeNotice">닫기</button><button class="main" id="copy">복사하기</button></div>
+</div></dialog>
+<dialog id="help"><div class="in"><h2>사용법</h2><p id="helpWho"></p><button id="tourAgain">화면 안내 다시 보기</button><div id="helpList"></div><div class="foot"><button class="main" id="helpClose" style="width:100%">닫기</button></div></div></dialog>
+<dialog id="news"><div class="in"><h2>바뀐 일정</h2><div id="newsList"></div><div class="row foot"><button id="newsClose">닫기</button><button class="main" id="newsAll">모두 확인</button></div></div></dialog>
+<dialog id="tour" aria-label="화면 안내"><div id="spot"></div><div id="tip"><i id="arrow"></i><h2 id="tipT"></h2><p id="tipP" aria-live="polite"></p><div class="tipfoot"><button id="tipSkip">건너뛰기</button><span id="tipN"></span><button id="tipPrev" aria-label="이전">◀</button><button id="tipNext" class="main">다음</button></div></div></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const toDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const label = s => { const d = toDate(s); return `${d.getMonth() + 1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]})`; };
+const TYPES = ['녹화', '녹음', '생방', '방송없음'], TEXT = '내용';
+const FIXED = { 2: '케빈' }; // 요일별 고정 출연자 (0=일, 1=월, 2=화 ...)
+const SLOTS = Array.from({ length: 33 }, (_, i) => pad(8 + (i >> 1)) + ':' + (i % 2 ? '30' : '00')); // 08:00~24:00
+const STARTS = SLOTS.filter(t => t <= '23:00');
+const AUTO_FROM = '2026-12-22'; // 이 날부터 자동 편성(평일 생방, 주말 녹음분)을 표시합니다
+const ON = '11:00', OFF = '12:00'; // 매일 방송 시간
+const HM = /^\d\d:\d\d$/;
+const plus1 = t => HM.test(t) ? (t === '23:00' ? '24' : pad((+t.slice(0, 2) + 1) % 24)) + t.slice(2) : '';
+const DEMO = !API_URL;
+const store = { get() { try { return localStorage.getItem('recCode') } catch { return null } }, set(v) { try { v ? localStorage.setItem('recCode', v) : localStorage.removeItem('recCode') } catch {} } };
+
+let code = '', data = { items: [], parts: [], bad: [] }, sel = iso(new Date()), month = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let editing = null, single = null, loading = false, seq = 0;
+
+/* ---------- 통신 ---------- */
+let demo = null;
+function demoApi(q) {
+  if (!demo) {
+    const t = new Date(), at = n => iso(new Date(t.getFullYear(), t.getMonth(), t.getDate() + n));
+    const mk = (n, g, a, b, t, air, dn, k, s, e) => ({ id: crypto.randomUUID(), rev: '1', v: { 구분: g, 녹화일: at(n), 시작: a, 종료: b, 출연자: t.split(' / ')[0], 섭외: t.split(' / ')[0] ? '완료' : '미정', [TEXT]: t.split(' / ')[1] || '', 방송일: air.map(at).join(', '), 완료: dn ? '완료' : '', '준비:기술팀': k, '준비:세트팀': s, 비고: e } });
+    demo = [
+      mk(0, '녹화', '14:00', '15:00', '홍길동, 김철수 / 신년특집 인터뷰', [3], true, '무선마이크 4개\n프롬프터 점검', '테이블과 의자 4개', '출연자 13시 도착'),
+      mk(0, '녹음', '16:30', '17:30', '이영희 / 주말 특집', [4], true, '녹음실 예약', '', ''),
+      mk(1, '생방', '11:00', '12:00', '정민수 / 연말 결산', [], false, '', '', ''),
+      mk(2, '녹음', '15:00', '16:00', '박지수 / 일요 코너', [5], false, '', '', ''),
+      mk(6, '녹화', '14:00', '15:00', '정민수 / 뉴스 대담', [8], false, '', '', '')];
+  }
+  if (q.action === 'save') {
+    const x = demo.find(i => i.id === q.id);
+    if (x) x.v = { ...x.v, ...q.v }; else demo.push({ id: crypto.randomUUID(), rev: '1', v: q.v });
+    return { ok: true };
+  }
+  if (q.action === 'delete') { demo = demo.filter(i => i.id !== q.id); return { ok: true }; }
+  return { ok: true, version: 6, name: '미리보기', canEdit: true, bad: [], parts: ['기술팀', '세트팀'], items: structuredClone(demo) };
+}
+async function api(q) {
+  if (DEMO) return demoApi(q);
+  // text/plain 으로 보내야 구글 서버가 받아줍니다
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...q, code }) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+async function load(manual) {
+  if (loading && !manual) return;
+  loading = true;
+  const my = ++seq;
+  try {
+    const r = await api({ action: 'list', force: manual === 'btn' });
+    if (my !== seq) return;
+    if (!r.ok) {
+      if (r.error === 'AUTH') return showLogin('개인코드가 맞지 않습니다.');
+      throw Object.assign(new Error(r.error), { server: true });
+    }
+    if (r.version !== 6) throw new Error('OLD');
+    data = r;
+    track();
+    store.set(code);
+    $('login').hidden = true; $('app').hidden = false;
+    $('who').textContent = r.name + (r.canEdit ? '' : ' · 보기');
+    note(DEMO ? '미리보기 화면입니다. 입력한 내용은 저장되지 않습니다.' : r.bad.length ? `시트 ${r.bad.join(', ')}행의 녹화일을 읽을 수 없어 달력에서 빠졌습니다. 예: 2027-01-05` : r.sync?.error ? '섭외 리스트 연동 오류: ' + r.sync.error : '');
+    render(); alarm();
+    if (changes.length > lastCount) toast(`새로 바뀐 일정이 ${changes.length}건 있습니다.`);
+    else if (manual === 'btn') toast('최신 내용입니다.');
+    lastCount = changes.length;
+    if (!tourSeen.get() && !document.querySelector('dialog[open]')) startTour();
+  } catch (e) {
+    if (my !== seq) return;
+    if (e.message === 'OLD') showLogin('Apps Script에 새 코드를 붙여넣고 새 버전으로 배포해 주세요.');
+    else if ($('app').hidden) showLogin(e.server ? '구글시트 쪽 오류입니다. → ' + e.message : '구글 서버에 연결하지 못했습니다. → ' + e.message);
+    else note('연결이 끊겨 이전 내용을 보여주고 있습니다. 잠시 후 다시 시도합니다.');
+  } finally { if (my === seq) loading = false; }
+}
+function note(t) { $('note').textContent = t; $('note').hidden = !t; }
+function showLogin(err) {
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  $('app').hidden = true; $('login').hidden = false;
+  $('loginErr').textContent = err || ''; $('loginErr').hidden = !err;
+}
+let tt;
+function toast(t) {
+  const el = $('toast'); el.textContent = t;
+  if (el.showPopover) { try { el.hidePopover() } catch {} el.showPopover(); } else el.style.display = 'block';
+  clearTimeout(tt);
+  tt = setTimeout(() => { if (el.hidePopover) { try { el.hidePopover() } catch {} } else el.style.display = 'none'; }, 2200);
+}
+
+/* ---------- 화면 ---------- */
+const sorted = l => l.slice().sort((a, b) => (a.v.녹화일 + (a.v.시작 || '99')).localeCompare(b.v.녹화일 + (b.v.시작 || '99')));
+const on = d => sorted(data.items.filter(i => i.v.녹화일 === d));
+const start = v => HM.test(v.시작) ? v.시작 : '';
+const time = v => v.구분 === '방송없음' ? '' : !v.시작 ? '시간 미정' : v.시작 + (v.종료 || plus1(v.시작) ? '~' + (v.종료 || plus1(v.시작)) : '');
+const col = g => `style="--c:var(--${[...TYPES, '완료'].includes(g) ? g : '기타'})${g === '완료' ? ';--t:#1d4a2e' : ''}"`;
+const mon = d => (d.getDay() + 6) % 7; // 월=0 ... 일=6
+const isEnd = k => mon(toDate(k)) > 4;
+const isEtc = v => !TYPES.includes(v.구분);
+const isRec = v => v.구분 === '녹화' || v.구분 === '녹음';
+const airs = v => isRec(v) && v.방송일 ? v.방송일.split(', ') : [];
+const short = s => { const d = toDate(s); return `${d.getMonth() + 1}/${d.getDate()}(${'일월화수목금토'[d.getDay()]})`; };
+/* 그날의 자동 편성을 정합니다 */
+/* 한국 시각 기준으로 그 시각이 지났는지 봅니다 */
+const past = (d, t) => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16) >= d + 'T' + t;
+const over = v => !!start(v) && past(v.녹화일, HM.test(v.종료) && v.종료 > v.시작 ? v.종료 : plus1(v.시작) > v.시작 ? plus1(v.시작) : '24:00');
+/* 녹화·녹음은 끝나는 시각이 지나면 자동 완료. 시트의 '미완료'는 자동 완료를 막습니다 */
+const isDone = v => isRec(v) && (v.완료 === '완료' || (v.완료 !== '미완료' && over(v)));
+/* 주말 녹음분은 진행자와 PD만 필요해서 공지에서 뺍니다 */
+const noNotice = v => isRec(v) && (airs(v).length ? airs(v).every(isEnd) : v.구분 === '녹음');
+const booked = v => v.섭외 === '완료' && !!v.출연자;
+const guest = v => booked(v) ? v.출연자 : '섭외 미정' + (v.출연자 ? ` (후보 ${v.출연자})` : '');
+const sum = v => [v.출연자, v[TEXT]].filter(Boolean).join(' / ');
+const fixed = d => d && FIXED[toDate(d).getDay()] || '';
+function plan(d) {
+  const w = toDate(d).getDay(), end = w === 0 || w === 6;
+  const all = data.items.filter(i => airs(i.v).includes(d)), ready = all.filter(i => isDone(i.v)), wait = sorted(all.filter(i => !isDone(i.v)));
+  let items = on(d), auto = '', gone = [];
+  if (!items.some(i => i.v.구분 === '방송없음')) {
+    if (ready.length) {
+      auto = end ? '완료' : '방송없음';
+      // 녹화분이 완료되면 입력해 둔 생방은 달력에서 빼고 세부 화면에만 남깁니다
+      gone = items.filter(i => i.v.구분 === '생방'); items = items.filter(i => i.v.구분 !== '생방');
+    } else if (!end && wait.length) {
+      // 녹화가 잡혀 있으면 녹방 예정이 먼저입니다. 따로 입력된 생방은 세부 화면에만 남깁니다
+      auto = '생방'; gone = items.filter(i => i.v.구분 === '생방'); items = items.filter(i => i.v.구분 !== '생방');
+    } else if (d >= AUTO_FROM && !items.some(i => i.v.구분 === '생방')) auto = end ? '녹음필요' : '생방';
+  }
+  // 주말분인데 녹음 날짜를 아직 안 정한 것은 그 주말 칸에 한 줄로 보여줍니다
+  const self = end ? items.filter(i => isRec(i.v) && !i.v.시작 && airs(i.v).includes(d)) : [];
+  items = items.filter(i => !self.includes(i));
+  // 완료분이 있어도 그날 다른 녹화가 있으면 달력에는 그 녹화를 보여줍니다
+  return { items, auto, ready, wait, gone, self, fix: auto === '생방' ? fixed(d) : '', quiet: auto === '방송없음' && items.some(i => isRec(i.v)) };
+}
+const opened = new Set();
+$('legend').innerHTML = [['생방', '생방'], ['생방', '섭외미정', 'soft'], ['녹화', '녹화'], ['녹화', '녹방예정', 'plan'], ['녹음', '녹음'], ['녹음', '녹음필요', 'need'], ['완료', '완료'], ['방송없음', '방송없음'], ['기타', '기타'], ['생방', '지난 방송', 'past']].map(([g, t, c = '']) => `<span><i class="${c}" ${col(g)}></i>${t}</span>`).join('');
+
+function render() {
+  $('title').textContent = `${month.getFullYear()}년 ${month.getMonth() + 1}월`;
+  const first = new Date(month); first.setDate(1 - mon(first)); // 월요일부터 시작
+  const last = new Date(month.getFullYear(), month.getMonth() + 1, 0);
+  const hot = new Set(changes.map(c => c.id)), hotDay = new Set(changes.map(c => c.d));
+  const cells = Math.ceil((mon(month) + last.getDate()) / 7) * 7, today = iso(new Date());
+  let h = '';
+  for (let i = 0; i < cells; i++) {
+    const d = new Date(first); d.setDate(first.getDate() + i);
+    const k = iso(d), p = plan(k), l = [];
+    const nm = a => a.map(i => i.v.출연자 || i.v[TEXT]).filter(Boolean).join(', ');
+    if (p.auto && !p.quiet) l.push(p.auto === '생방'
+      ? { g: '생방', n: p.wait.length ? '녹방예정' : '', live: true, t: p.wait.length ? nm(p.wait) : p.fix || '섭외미정', c: p.wait.length ? ' plan' : p.fix ? '' : ' soft', x: '', old: past(k, OFF) }
+      : { g: p.auto, n: p.auto === '녹음필요' && past(k, OFF) ? '녹음' : '', old: past(k, OFF), live: true, hot: p.self.some(i => hot.has(i.id)), t: nm(p.ready.length ? p.ready : p.wait), c: p.auto === '녹음필요' ? ' need' : '', x: '' });
+    for (const { v, id } of p.items) l.push({ hot: hot.has(id), g: isDone(v) ? '완료' : v.구분, n: isDone(v) ? v.구분 + '완료' : '', old: v.구분 === '생방' ? over(v) : v.구분 === '방송없음' && past(k, OFF), live: v.구분 === '생방', t: v.구분 === '생방' ? (v.시작 && v.시작 !== ON ? v.시작 + ' ' : '') + (booked(v) ? v.출연자 : '섭외미정') : v.구분 === '방송없음' ? '' : start(v), c: v.구분 === '생방' && !booked(v) ? ' soft' : '', x: v.구분 === '생방' ? v[TEXT] : sum(v) });
+    h += `<button class="day${l.some(x => x.g === '방송없음') ? ' off' : ''}${l.length > 2 ? ' dense' : ''}${d.getMonth() !== month.getMonth() ? ' out' : ''}${k === today ? ' today' : ''}${k === sel ? ' sel' : ''}${d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : ''}" data-d="${k}" aria-label="${label(k)} ${hotDay.has(k) ? '새로 바뀐 일정 있음 ' : ''}${l.map(x => x.n || x.g).join(', ')}"><span class="n">${d.getDate()}</span>${hotDay.has(k) ? '<i class="dot blink"></i>' : ''}`
+      + l.slice(0, l.length > 4 ? 3 : 4).map(x => `<span class="chip${x.old ? ' past' : x.c}${x.live ? ' live' : ''}${x.hot ? ' blink' : ''}" ${col(x.g)}><b>${esc(x.n || x.g).replace('녹음필요', '녹음<s>필요</s>').replace('방송없음', '<s>방송</s>없음')}</b> <time>${esc(x.t)}</time> <em>${esc(x.x)}</em></span>`).join('')
+      + (l.length > 4 ? `<span class="more">+${l.length - 3}건</span>` : '') + '</button>';
+  }
+  $('grid').innerHTML = h;
+  const pl = plan(sel), l = pl.items;
+  const del = fresh.filter(c => c.type === '삭제' && c.d === sel).map(c => `<article class="item"><div class="top"><b class="new">삭제</b></div><p><del>${esc(brief(c.a))}</del></p></article>`).join('');
+  const p = `<div class="dayhead"><h2>${label(sel)}</h2>${data.canEdit ? '<button data-a="new" class="main">+ 일정 추가</button>' : ''}<button data-a="close" class="x">닫기</button></div>` + del
+    + (l.length || pl.auto ? (pl.self.length ? pl.self.map(x => card(x)).join('') : autoCard(pl)) + l.map(x => card(x)).join('') + pl.gone.map(x => card(x, true)).join('') + '<button data-a="notice" style="width:100%">이 날 공지 문구 만들기</button>' : '<p class="empty">등록된 일정이 없습니다.</p>');
+  $('panel').innerHTML = p.replace(/<button data-a="close".*?<\/button>/, '');
+  const st = $('sheet').scrollTop; $('sheet').innerHTML = p; $('sheet').scrollTop = st;
+}
+function autoCard(p) {
+  if (!p.auto) return '';
+  const btn = (a, t) => data.canEdit ? `<button data-a="${a}">${t}</button>` : '';
+  const from = p.ready.map(i => `<p>${esc(sum(i.v))}\n<small>${short(i.v.녹화일)} ${i.v.구분}분 방송</small></p>`).join('');
+  const wait = p.wait.map(i => `<p><small>${short(i.v.녹화일)} ${esc(start(i.v))} ${i.v.구분} 예정</small>\n${esc(sum(i.v))}</p>`).join('');
+  const old = past(sel, OFF);
+  const tag = (g, t = g, c = '') => `<div class="top"><span class="tag${old ? ' past' : c}" ${col(g)}>${t}</span><time>${ON}~${OFF}</time>${old ? '<small>방송 종료</small>' : ''}</div>`;
+  const body = p.auto === '생방' ? (wait ? tag('녹화', '녹방 예정', ' plan') : tag('생방', '생방', p.fix ? '' : ' soft')) + `<p>${wait ? '<small>녹화가 끝나면 방송없음으로 바뀝니다</small>' : p.fix ? `출연자 <b>${esc(p.fix)}</b> <small>${'일월화수목금토'[toDate(sel).getDay()]}요일 고정</small>` : '출연자 <b class="no">섭외 미정</b>'}</p>` + wait + (wait ? '<div>' : '<div class="row">') + `${wait ? '' : btn('live', p.fix ? '출연자 수정' : '섭외 입력')}${wait || sel <= iso(new Date()) ? '' : btn('pre', '미리 녹화 잡기')}</div>`
+    : p.auto === '녹음필요' ? tag('녹음', '녹음필요', ' need') + (wait || '<p><small>아직 잡힌 녹음이 없습니다</small></p>') + (wait ? '' : `<div class="row">${btn('pre', '녹음 일정 잡기')}</div>`)
+    : p.auto === '완료' ? tag('완료') + from : tag('방송없음') + from;
+  return `<article class="item auto">${body}</article>`;
+}
+function card(x, gone) {
+  const f = fresh.find(c => c.id === x.id && c.type !== '삭제');
+  const v = x.v, op = opened.has(x.id), rows = [...data.parts.map(p => [p, v['준비:' + p]]), ['비고', v.비고]].filter(r => r[1]);
+  return `<article class="item${gone ? ' gone' : ''}"><div class="top"><span class="tag${v.구분 === '생방' && over(v) ? ' past' : v.구분 === '생방' && !booked(v) ? ' soft' : ''}" ${col(v.구분)}>${esc(v.구분)}</span><time>${esc(isRec(v) && !v.시작 && airs(v).includes(v.녹화일) ? '녹음일 미정' : time(v))}</time>${isDone(v) ? `<span class="tag" ${col('완료')}>완료</span>` : v.구분 === '생방' && over(v) && !gone ? '<small>방송 종료</small>' : ''}</div>`
+    + (f ? `<p class="chg"><b class="new">${f.type}</b>${diff(f).map(d => ` ${esc(d[0])}: <del>${esc(d[1])}</del> → <b>${esc(d[2])}</b>`).join('<br>')}</p>` : '')
+    + (gone ? '<p><small>녹화분 방송으로 대체된 생방입니다</small></p>' : '')
+    + (v.구분 === '방송없음' || isEtc(v) || (v.구분 === '녹음' && !v.출연자) ? '' : `<p>출연자 <b${booked(v) ? '' : ' class="no"'}>${esc(guest(v))}</b></p>`)
+    + (v[TEXT] ? `<p>${esc(v[TEXT])}</p>` : v.구분 === '방송없음' || isEtc(v) ? '<p></p>' : '')
+    + (v.구분 === '생방' && !gone && !booked(v) && data.canEdit ? `<button data-a="edit" data-id="${esc(x.id)}" class="fin">섭외 입력</button>` : '')
+    + (isRec(v) ? `<p class="air">방송일 <b>${airs(v).map(short).join(', ') || '미정'}</b></p>` : '')
+    + (isRec(v) && data.canEdit && (op || !isDone(v) || !v.방송일) ? `<button data-a="done" data-id="${esc(x.id)}" class="${isDone(v) && v.방송일 ? 'undo' : 'main fin'}">${isDone(v) ? (v.방송일 ? '완료 취소' : '방송일 고르기') : v.구분 + ' 완료하기'}</button>` : '')
+    + (isDone(v) && data.canEdit ? `<div class="row fixrow"><button data-a="edit" data-id="${esc(x.id)}">수정 · 날짜 변경</button><button data-a="kill" data-id="${esc(x.id)}" class="del">삭제</button></div>` : '')
+    + `<button data-a="more" data-id="${esc(x.id)}" aria-expanded="${op}">${op ? '세부내용 접기 ▲' : '세부내용 보기 ▼'}</button>`
+    + (op ? `<dl>${rows.length ? rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('') : '<div class="empty">등록된 준비사항이 없습니다.</div>'}</dl><div class="row">${noNotice(v) && !isEnd(v.녹화일) ? '' : `<button data-a="notice1" data-id="${esc(x.id)}">공지 문구</button>`}${data.canEdit && !isDone(v) ? `<button data-a="edit" data-id="${esc(x.id)}">수정</button>` : ''}</div>` : '') + '</article>';
+}
+
+/* ---------- 새로 바뀐 일정 ----------
+   이 폰에서 앱을 처음 연 때를 기준으로 삼고, 그 뒤 바뀐 일정을 확인할 때까지 표시합니다.
+   확인 여부는 폰마다 따로 저장됩니다. 본인이 방금 고친 일정은 표시하지 않습니다 */
+let changes = [], fresh = [], own = new Set(), lastCount = 0;
+const seenBox = {
+  get() { try { const x = JSON.parse(localStorage.getItem('recSeen')); return x && typeof x === 'object' ? x : null } catch { return null } },
+  set(v) { try { localStorage.setItem('recSeen', JSON.stringify(v)) } catch {} }
+};
+const snap = v => { const o = {}; for (const k of ['구분', '녹화일', '시작', '종료', '출연자', TEXT, '방송일', ...data.parts.map(p => '준비:' + p), '비고']) if (v[k]) o[k] = v[k]; return o; };
+const sig = o => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k]]));
+function track() {
+  if (DEMO) return;
+  const cur = {}; for (const i of data.items) cur[i.id] = snap(i.v);
+  const seen = seenBox.get();
+  if (!seen) { seenBox.set(cur); changes = []; return; }
+  // 내용은 같고 번호만 바뀐 일정은 바뀐 것으로 보지 않습니다
+  const pool = {};
+  for (const id in seen) if (!cur[id]) (pool[sig(seen[id])] ??= []).push(id);
+  for (const id in cur) if (!seen[id]) { const o = pool[sig(cur[id])]?.pop(); if (o) { seen[id] = seen[o]; delete seen[o]; } }
+  const today = iso(new Date()), quiet = v => [v.녹화일, ...airs(v)].every(d => d < today) || (!data.canEdit && noNotice(v));
+  changes = [];
+  for (const id in cur) {
+    const a = seen[id], b = cur[id];
+    if (a && sig(a) === sig(b)) continue;
+    if (own.has(id) || quiet(b) && (!a || quiet(a))) { seen[id] = b; continue; }
+    changes.push({ id, type: a ? '변경' : '새 일정', d: b.녹화일, a, b });
+  }
+  for (const id in seen) if (!cur[id]) {
+    if (own.has(id) || quiet(seen[id])) delete seen[id];
+    else changes.push({ id, type: '삭제', d: seen[id].녹화일, a: seen[id] });
+  }
+  own.clear();
+  changes.sort((x, y) => x.d.localeCompare(y.d));
+  seenBox.set(seen);
+}
+function confirmed(list) {
+  const seen = seenBox.get() || {};
+  for (const c of list) if (c.b) seen[c.id] = c.b; else delete seen[c.id];
+  changes = changes.filter(c => !list.includes(c)); lastCount = changes.length;
+  seenBox.set(seen); alarm();
+}
+/** 날짜를 열면 그날 바뀐 일정을 확인한 것으로 처리하고, 무엇이 바뀌었는지는 창을 닫을 때까지 보여줍니다 */
+function openDay(d) {
+  sel = d; opened.clear();
+  fresh = changes.filter(c => c.d === d);
+  if (fresh.length) confirmed(fresh);
+  render();
+  if (innerWidth < 900) { if (!$('sheet').open) $('sheet').showModal(); $('sheet').scrollTop = 0; }
+}
+function alarm() {
+  const n = changes.length;
+  $('alarm').hidden = !n;
+  $('alarm').textContent = `바뀐 일정 ${n}건 · 눌러서 보기`;
+  document.title = (n ? `(${n}) ` : '') + 'Culture Crunch';
+}
+const brief = v => [v.구분, v.시작, v.출연자 || v[TEXT]].filter(Boolean).join(' ');
+const diff = c => c.type !== '변경' ? [] : [...new Set([...Object.keys(c.a), ...Object.keys(c.b)])].filter(k => (c.a[k] || '') !== (c.b[k] || '') && !(k === '종료' && c.a.시작 !== c.b.시작))
+  .map(k => { const f = x => !x ? '없음' : k === '녹화일' ? short(x) : k === '방송일' ? x.split(', ').map(short).join(', ') : x; return [k === '녹화일' ? '날짜' : k.replace('준비:', ''), f(c.a[k]), f(c.b[k])]; });
+function openNews() {
+  $('newsList').innerHTML = changes.map((c, i) => `<button data-n="${i}"><span class="top"><b class="new">${c.type}</b><b>${short(c.d)}</b></span><span>${esc(brief(c.b || c.a))}</span>${diff(c).map(x => `<small>${esc(x[0])}: ${esc(x[1])} → ${esc(x[2])}</small>`).join('')}</button>`).join('');
+  $('news').showModal(); $('news').scrollTop = 0;
+}
+$('alarm').onclick = openNews;
+$('newsAll').onclick = () => { confirmed(changes.slice()); $('news').close(); render(); };
+$('newsClose').onclick = () => $('news').close();
+$('newsList').onclick = e => {
+  const c = changes[e.target.closest('[data-n]')?.dataset.n]; if (!c) return;
+  $('news').close(); const d = toDate(c.d); month = new Date(d.getFullYear(), d.getMonth(), 1); openDay(c.d);
+};
+
+/* ---------- 입력 ---------- */
+let picks = new Set(), pageM = null, slotText = '', doneTouched = false;
+function openEdit(x, preset) {
+  editing = x || null;
+  const v = x ? { ...x.v, ...preset } : { 구분: '녹화', 녹화일: sel, ...preset };
+  picks = new Set(airs(v)); pageM = null; slotText = ''; doneTouched = !!preset?.완료;
+  const etc = isEtc(v), titles = [...new Set(['리허설', '세트설치', ...data.items.filter(i => isEtc(i.v)).map(i => i.v.구분)])].slice(0, 8);
+  const area = (k, t, n = 2) => `<label>${esc(t)}<textarea name="${esc(k)}" rows="${n}">${esc(v[k])}</textarea></label>`;
+  const st = v.시작 && !STARTS.includes(v.시작) ? [v.시작, ...STARTS] : STARTS;
+  $('editForm').innerHTML = `<h2>${x ? '일정 수정' : '일정 추가'}</h2>
+    <fieldset><legend>구분</legend><div class="seg">${TYPES.map(g => `<label ${col(g)}><input type="radio" name="구분" value="${g}"${g === v.구분 ? ' checked' : ''}><span>${g}</span></label>`).join('')}</div>
+      <div class="seg etc"><label ${col('기타')}><input type="radio" name="구분" value="기타"${etc ? ' checked' : ''}><span>직접 입력 (리허설, 세트설치 등)</span></label></div>
+      <div id="etcBox"><input name="제목" id="etcName" value="${etc ? esc(v.구분) : ''}" maxlength="30" placeholder="일정 제목" aria-label="일정 제목" autocomplete="off"><div class="quick">${titles.map(t => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div></div></fieldset>
+    <label>날짜<input name="녹화일" type="date" value="${esc(v.녹화일)}"></label>
+    <div class="row times" id="times"><label>시작시간<select name="시작"><option value="">시간 미정</option>${st.map(t => `<option${t === v.시작 ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+      <button type="button" id="addEnd" data-a="end">+ 종료시간</button><label id="endBox" hidden>종료시간<select name="종료"></select></label></div>
+    <fieldset id="castBox"><legend>출연자 섭외</legend><div class="seg cast">${['미정', '완료'].map(g => `<label style="--c:${g === '완료' ? 'var(--g)' : '#7b827d'}"><input type="radio" name="섭외" value="${g}"${(v.섭외 || '미정') === g ? ' checked' : ''}><span>섭외 ${g}</span></label>`).join('')}</div>
+      <input name="출연자" id="castName" value="${esc(v.출연자)}" placeholder="섭외된 출연자 이름" aria-label="출연자 이름" autocomplete="off"></fieldset>
+    ${area(TEXT, '내용')}
+    <fieldset id="airBox"><legend>방송일 <small>(하루만 선택)</small></legend><div id="airs"></div>
+      <label class="fin2"><input type="checkbox" name="완료" value="완료"${isDone(v) ? ' checked' : ''}>녹화·녹음 완료 <small>(시간이 지나면 자동)</small></label></fieldset>
+    <div id="preps" style="display:grid;gap:15px">${data.parts.map(p => area('준비:' + p, p)).join('')}</div>
+    ${area('비고', '비고')}
+    <p class="err" id="editErr" hidden></p>
+    <div class="row foot">${x ? '<button type="button" class="del" data-a="del">삭제</button>' : ''}<button type="button" data-a="cancel">취소</button><button class="main">저장</button></div>`;
+  const custom = v.종료 && v.종료 !== plus1(v.시작);
+  ends(custom ? v.종료 : '', custom); off(); drawAirs(); filled = false; cast();
+  $('edit').showModal(); $('edit').scrollTop = 0;
+}
+/* 고정 출연 요일이면 이름을 미리 채우고, 섭외 완료일 때만 이름 칸을 보여줍니다 */
+let filled = false;
+function cast(auto) {
+  const f = $('editForm').elements, g = f['구분'].value, name = f['출연자'];
+  if (auto || !editing) {
+    const who = fixed(g === '생방' ? f['녹화일'].value : isRec({ 구분: g }) ? [...picks][0] : '');
+    if (who && !name.value) { name.value = who; f['섭외'].value = '완료'; filled = true; }
+    else if (!who && filled) { name.value = ''; f['섭외'].value = '미정'; filled = false; }
+  }
+  $('castBox').hidden = g === '방송없음' || g === '기타';
+  name.hidden = f['섭외'].value !== '완료';
+}
+/* 종료시간은 기본 1시간이라 숨겨 두고, 버튼을 누를 때만 고릅니다 */
+function ends(val, show) {
+  const f = $('editForm').elements, s = f['시작'].value, d = plus1(s);
+  let o = SLOTS.filter(t => t > s);
+  for (const t of [d, val]) if (t && !o.includes(t)) o.push(t);
+  f['종료'].innerHTML = o.map(t => `<option value="${esc(t)}"${t === (val || d) ? ' selected' : ''}>${esc(t)}${t === d ? ' (1시간)' : ''}</option>`).join('');
+  $('endBox').hidden = !show; $('addEnd').hidden = !!show; $('addEnd').disabled = !s;
+  $('addEnd').textContent = d ? `~${d} · 종료시간 추가` : '+ 종료시간 추가';
+}
+/** 이미 방송이 잡혀 고를 수 없는 날이면 그 이유를 돌려줍니다 */
+function taken(k) {
+  const f = $('editForm').elements, name = f['섭외'].value === '완료' ? f['출연자'].value.trim() : '';
+  if (k < f['녹화일'].value) return `${short(k)}은 ${f['구분'].value}일보다 앞선 날입니다.`;
+  const o = data.items.find(i => i.id !== editing?.id && airs(i.v).includes(k) && i !== slot(k));
+  if (o) return `${short(k)}은 이미 ${sum(o.v) ? sum(o.v) + ' ' : ''}${o.v.구분}분 방송이 잡혀 있습니다.`;
+  const w = slot(k);
+  if (w && editing && sum(w.v) && sum(editing.v) && sum(w.v) !== sum(editing.v)) return `${short(k)}은 이미 ${sum(w.v)} 녹음이 잡혀 있습니다.`;
+  const on = data.items.filter(i => i.id !== editing?.id && i.v.녹화일 === k);
+  if (on.some(i => i.v.구분 === '방송없음')) return `${short(k)}은 방송없음으로 잡혀 있습니다.`;
+  // 고정 출연 요일과, 같은 출연자의 생방을 녹화로 돌리는 경우는 고를 수 있습니다
+  const l = on.find(i => i.v.구분 === '생방' && booked(i.v) && i.v.출연자 !== fixed(k) && i.v.출연자 !== name);
+  return l ? `${short(k)}은 이미 ${l.v.출연자} 생방이 잡혀 있습니다.` : '';
+}
+function drawAirs() {
+  const rd = $('editForm').elements['녹화일'].value || sel, first = m => new Date(m.getFullYear(), m.getMonth(), 1);
+  const days = m => Array.from({ length: new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate() }, (_, i) => iso(new Date(m.getFullYear(), m.getMonth(), i + 1)));
+  const low = first(toDate(rd));
+  if (!pageM) {
+    // 고른 날이 있으면 그 달, 없으면 고를 수 있는 날이 있는 첫 달을 엽니다
+    pageM = first(toDate([...picks][0] || rd));
+    for (let n = 0; n < 6 && !picks.size && !days(pageM).some(k => !taken(k)); n++) pageM = new Date(pageM.getFullYear(), pageM.getMonth() + 1, 1);
+  }
+  const h = '<u></u>'.repeat(mon(pageM)) + days(pageM).map(k => {
+    const no = !picks.has(k) && !!taken(k), w = toDate(k).getDay();
+    return `<button type="button" data-air="${k}" aria-pressed="${picks.has(k)}" aria-label="${label(k)}"${no ? ' aria-disabled="true"' : ''} class="${no ? 'taken' : ''}${w === 0 ? ' sun' : w === 6 ? ' sat' : ''}"><span class="n">${toDate(k).getDate()}</span></button>`;
+  }).join('');
+  const pick = [...picks][0], ph = pick && slot(pick);
+  $('airs').innerHTML = `<div class="airnav"><button type="button" data-a="pg-" aria-label="이전 달"${pageM <= low ? ' disabled' : ''}>◀</button><b>${pageM.getFullYear()}년 ${pageM.getMonth() + 1}월</b><button type="button" data-a="pg+" aria-label="다음 달">▶</button></div>
+    <div class="mini"><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><i>일</i>${h}</div>
+    <div class="airsum">${pick ? `<b>${label(pick)} 방송</b>${ph && sum(ph.v) ? ($('editForm').elements[TEXT].value.trim() && ph.v[TEXT] && $('editForm').elements[TEXT].value !== ph.v[TEXT] && $('editForm').elements[TEXT].value !== slotText ? `<small>적혀 있던 주제(${esc(sum(ph.v))})를 새 내용으로 바꿉니다</small>` : `<small>주말 일정 '${esc(sum(ph.v))}'에 녹음 날짜를 넣습니다</small>`) : ''}` : '방송일을 눌러 고르세요<small>회색은 고를 수 없는 날</small>'}</div>`;
+}
+/** 주말 칸에 주제만 적혀 있고 녹음 날짜는 아직 없는 일정 */
+function slot(k) { return data.items.find(i => i.id !== editing?.id && isRec(i.v) && i.v.녹화일 === k && !i.v.시작 && isEnd(k) && airs(i.v).includes(k) && !isDone(i.v)); }
+function off() {
+  const g = $('editForm').elements['구분'].value, n = g === '방송없음';
+  $('etcBox').hidden = g !== '기타';
+  $('airBox').hidden = g !== '녹화' && g !== '녹음';
+  if (g === '생방' && !$('editForm').elements['시작'].value) { $('editForm').elements['시작'].value = ON; ends('', false); }
+  $('times').hidden = $('preps').hidden = n; $('preps').style.display = n ? 'none' : 'grid'; }
+$('editForm').onchange = e => {
+  if (e.target.name === '완료') doneTouched = true;
+  if (e.target.name === '섭외') { filled = false; $('castName').hidden = e.target.value !== '완료'; if (e.target.value === '완료') $('castName').focus(); }
+  if (e.target.name === '출연자') { filled = false; drawAirs(); }
+  if (e.target.name === '구분') { off(); if (e.target.value === '기타') $('etcName').focus(); }
+  if (e.target.name === '녹화일' && e.target.value) { pageM = null; drawAirs(); }
+  if (e.target.name === '구분' || e.target.name === '녹화일') cast(true);
+  if (e.target.name === '시작') { const s = e.target.value, end = $('editForm').elements['종료'].value, show = !$('endBox').hidden && !!s; ends(show && end > s ? end : '', show); }
+};
+async function send(q, msg, drop) {
+  const btns = $('editForm').querySelectorAll('button'), err = $('editErr');
+  btns.forEach(b => b.disabled = true); err.hidden = true;
+  try {
+    const r = await api(q);
+    if (!r.ok) {
+      if (r.error === 'AUTH') return showLogin('개인코드가 바뀌었거나 삭제되었습니다.');
+      err.textContent = r.error; err.hidden = false;
+      if (r.stale) load(true);
+      return;
+    }
+    own.add(r.id || q.id);
+    if (drop) { own.add(drop.id); await api({ action: 'delete', id: drop.id, rev: drop.rev }); }
+    $('edit').close();
+    if (q.v) { sel = q.v.녹화일; const d = toDate(sel); month = new Date(d.getFullYear(), d.getMonth(), 1); }
+    await load(true); toast(msg);
+  } catch {
+    err.textContent = '저장 여부를 확인하지 못했습니다. 닫고 새로고침해서 확인해 주세요.'; err.hidden = false;
+  } finally { btns.forEach(b => b.disabled = false); }
+}
+$('editForm').onsubmit = e => {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(e.target));
+  const title = v.제목.trim(); delete v.제목;
+  const err = v.구분 === '기타' && !title ? '일정 제목을 입력해 주세요.' : v.구분 === '기타' && [...TYPES, '생방송', '없음'].includes(title.replace(/\s/g, '')) ? `'${title}'은 위쪽 버튼에서 골라 주세요.` : !v.녹화일 ? '녹화일을 입력해 주세요.' : !['방송없음', '기타'].includes(v.구분) && v.섭외 === '완료' && !v.출연자.trim() ? '섭외된 출연자 이름을 입력해 주세요.' : isRec(v) && picks.size > 1 ? '방송일은 하루만 골라 주세요.' : '';
+  if (err) { $('editErr').textContent = err; $('editErr').hidden = false; return; }
+  if (v.구분 === '기타') v.구분 = title;
+  if (v.구분 === '방송없음' || isEtc(v)) v.섭외 = v.출연자 = '';
+  else if (v.섭외 !== '완료') v.출연자 = '';
+  const rec = isRec(v);
+  v.방송일 = rec ? [...picks].sort().join(', ') : '';
+  if (v.구분 === '방송없음') v.시작 = v.종료 = '';
+  else if (!v.시작) v.종료 = '';
+  else if ($('endBox').hidden) v.종료 = plus1(v.시작);
+  // 완료 칸을 직접 바꿨을 때만 적습니다. 날짜를 앞으로 미룬 녹화는 다시 자동 판단으로 돌립니다
+  const fin = !!v.완료;
+  v.완료 = !rec ? '' : doneTouched ? (fin ? '완료' : over(v) ? '미완료' : '') : editing?.v.완료 || '';
+  if (rec && !doneTouched && !over(v) && editing && (editing.v.녹화일 !== v.녹화일 || editing.v.시작 !== v.시작)) v.완료 = '';
+  if (rec && v.방송일 && v.방송일 >= v.녹화일 && v.방송일 !== editing?.v.방송일 && taken(v.방송일)) { $('editErr').textContent = taken(v.방송일) + ' 다른 날을 골라 주세요.'; $('editErr').hidden = false; return; }
+  if (rec && v.방송일 && v.방송일 < v.녹화일) { $('editErr').textContent = `방송일 ${short(v.방송일)}이 ${v.구분}일보다 빠릅니다. 방송일을 다시 골라 주세요.`; $('editErr').hidden = false; return; }
+  if (v.완료 === '완료' && !v.방송일) { $('editErr').textContent = '완료하려면 방송일을 골라 주세요. 그래야 그날 표시가 바뀝니다.'; $('editErr').hidden = false; return; }
+  // 주제만 있던 주말 일정이면 따로 새로 만들지 않고 거기에 합칩니다
+  const ph = rec && v.방송일 && v.방송일 !== editing?.v.방송일 ? slot(v.방송일) : null;
+  if (ph) {
+    for (const k of ['출연자', TEXT, ...data.parts.map(p => '준비:' + p), '비고']) if (!(v[k] || '').trim() && ph.v[k]) v[k] = ph.v[k];
+    if (v.출연자) v.섭외 = '완료';
+  }
+  const to = editing || ph;
+  send({ action: 'save', id: to?.id, rev: to?.rev, v }, editing && editing.v.녹화일 !== v.녹화일 ? `${short(v.녹화일)}로 옮겼습니다.` : '저장했습니다.', editing && ph);
+};
+async function kill(x, btn) {
+  if (!confirm(`${label(x.v.녹화일)} ${brief(x.v)} 일정을 삭제할까요?${airs(x.v).length ? `\n방송일 ${airs(x.v).map(short).join(', ')} 표시도 원래대로 돌아갑니다.` : ''}`)) return;
+  btn.disabled = true;
+  try {
+    const r = await api({ action: 'delete', id: x.id, rev: x.rev });
+    if (r.error === 'AUTH') return showLogin('개인코드가 바뀌었거나 삭제되었습니다.');
+    if (r.ok) own.add(x.id);
+    await load(true); toast(r.ok ? '삭제했습니다.' : r.error);
+  } catch { btn.disabled = false; toast('삭제 여부를 확인하지 못했습니다. 새로고침해 주세요.'); }
+}
+async function toggleDone(x, btn) {
+  const was = isDone(x.v);
+  if (!x.v.방송일) { openEdit(x, was ? {} : { 완료: '완료' }); $('editErr').textContent = '며칠 방송분인지 골라 주세요.'; $('editErr').hidden = false; $('airBox').scrollIntoView({ block: 'center' }); return; }
+  btn.disabled = true;
+  try {
+    const r = await api({ action: 'save', id: x.id, rev: x.rev, v: { ...x.v, 완료: was ? (over(x.v) ? '미완료' : '') : over(x.v) ? '' : '완료' } });
+    if (r.error === 'AUTH') return showLogin('개인코드가 바뀌었거나 삭제되었습니다.');
+    await load(true); toast(r.ok ? (was ? '완료를 취소했습니다.' : '완료로 표시했습니다.') : r.error);
+  } catch { btn.disabled = false; toast('저장 여부를 확인하지 못했습니다. 새로고침해 주세요.'); }
+}
+$('editForm').onclick = e => {
+  const pick = e.target.closest('[data-air]')?.dataset.air;
+  if (pick && !picks.has(pick) && taken(pick)) { toast(taken(pick)); return; }
+  if (pick) { picks = new Set(picks.has(pick) ? [] : [pick]); drawAirs(); cast(true);
+    // 주말 칸에 적힌 주제를 내용에 채워 줍니다
+    const box = $('editForm').elements[TEXT], ph = picks.size ? slot(pick) : null, t = ph ? ph.v[TEXT] || '' : '';
+    if (!box.value.trim() || box.value === slotText) { box.value = t; slotText = t; }
+ $('airs').querySelector(`[data-air="${pick}"]`).focus({ preventScroll: true }); return; }
+  if (e.target.dataset.t) { $('etcName').value = e.target.dataset.t; return; }
+  const a = e.target.dataset.a;
+  if (a === 'pg+' || a === 'pg-') { pageM = new Date(pageM.getFullYear(), pageM.getMonth() + (a === 'pg+' ? 1 : -1), 1); drawAirs(); return; }
+  if (a === 'end') ends('', true);
+  if (a === 'cancel') $('edit').close();
+  if (a === 'del' && confirm(`${label(editing.v.녹화일)} ${editing.v.구분} 일정을 삭제할까요? 시트에서도 지워집니다.`)) send({ action: 'delete', id: editing.id, rev: editing.rev }, '삭제했습니다.');
+};
+
+/* ---------- 공지 ---------- */
+function openNotice(x) {
+  single = x || null;
+  const rs = [...(x ? [['one', '이 일정']] : []), ['day', '하루'], ['week', '한 주'], ['month', '한 달']];
+  $('range').innerHTML = rs.map(([k, t], i) => `<label><input type="radio" name="range" value="${k}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('');
+  const un = [...$('checks').querySelectorAll('input:not(:checked)')].map(i => i.value);
+  $('checks').innerHTML = [...data.parts, '비고'].map(o => `<label><input type="checkbox" value="${esc(o)}"${un.includes(o) ? '' : ' checked'}>${esc(o)}</label>`).join('');
+  make(); $('notice').showModal(); $('out').scrollTop = 0;
+}
+function make() {
+  const r = $('range').querySelector(':checked').value, has = [...$('checks').querySelectorAll(':checked')].map(i => i.value);
+  const d = toDate(sel), day = n => iso(new Date(d.getFullYear(), d.getMonth(), n));
+  let from = sel, to = sel;
+  if (r === 'week') { from = day(d.getDate() - mon(d)); to = day(d.getDate() + 6 - mon(d)); }
+  if (r === 'month') { from = day(1); to = iso(new Date(d.getFullYear(), d.getMonth() + 1, 0)); }
+  const multi = r === 'week' || r === 'month', ind = t => t.trim().split(/\r?\n/).join('\n   ');
+  let out = `[일정 공지] ${r === 'month' ? d.getMonth() + 1 + '월' : r === 'week' ? label(from) + '~' + label(to) : label(sel)}\n`, any = false;
+  const write = v => {
+    out += `■ ${v.구분}${time(v) ? ' ' + time(v) : ''}${isDone(v) ? ' (완료)' : ''}\n`;
+    if (v.구분 !== '방송없음' && !isEtc(v) && (v.구분 !== '녹음' || v.출연자)) out += `- 출연자: ${guest(v)}\n`;
+    if (v[TEXT]) out += v.구분 === '방송없음' ? v[TEXT].trim() + '\n' : `- 내용: ${ind(v[TEXT])}\n`;
+    if (airs(v).length) out += `- 방송일: ${airs(v).map(short).join(', ')}\n`;
+    for (const p of data.parts) if (has.includes(p) && v['준비:' + p]) out += `- ${p}: ${ind(v['준비:' + p])}\n`;
+    if (has.includes('비고') && v.비고) out += `- 비고: ${ind(v.비고)}\n`;
+  };
+  if (r === 'one') { out += '\n'; write(single.v); any = true; }
+  else for (let t = toDate(from); iso(t) <= to; t.setDate(t.getDate() + 1)) {
+    const k = iso(t), p = plan(k);
+    // 주말 녹음은 한 주·한 달 공지에서만 뺍니다. 그 주말 날짜를 직접 연 하루 공지에는 넣습니다
+    if (!(isEnd(k) && !multi)) { if (isEnd(k)) p.auto = ''; p.items = p.items.filter(i => !noNotice(i.v)); }
+    if (!p.auto && !p.items.length) continue;
+    any = true;
+    out += multi ? `\n▶ ${label(k)}\n` : '\n';
+    if (p.auto) {
+      out += { 생방: p.wait.length ? '■ 녹화분 방송 예정\n' : `■ 생방 ${ON}~${OFF}\n- 출연자: ${p.fix || '섭외 미정'}\n`, 녹음필요: '■ 녹음 필요\n', 완료: '■ 녹음분 방송 (완료)\n', 방송없음: '■ 방송없음 (녹화분 방송)\n' }[p.auto];
+      for (const i of p.ready.length ? p.ready : p.wait) {
+        if (sum(i.v)) out += sum(i.v) + '\n';
+        if (!isEnd(k)) continue;
+        if (start(i.v)) out += `- ${i.v.구분}: ${short(i.v.녹화일)} ${time(i.v)}\n`;
+        for (const q of [...data.parts, '비고']) { const t = i.v[q === '비고' ? q : '준비:' + q]; if (has.includes(q) && t) out += `- ${q}: ${ind(t)}\n`; }
+      }
+      if (p.items.length && !multi) out += '\n';
+    }
+    p.items.forEach((i, n) => { if (n && !multi) out += '\n'; write(i.v); });
+  }
+  if (!any) out += '\n공지할 일정이 없습니다.\n';
+  $('out').value = out.trim();
+}
+$('range').onchange = $('checks').onchange = make;
+$('closeNotice').onclick = () => $('notice').close();
+$('copy').onclick = async () => {
+  const t = $('out'); let ok = false;
+  try { await navigator.clipboard.writeText(t.value); ok = true; } catch {
+    t.focus(); t.setSelectionRange(0, t.value.length);
+    try { ok = document.execCommand('copy'); } catch {}
+  }
+  toast(ok ? '복사했습니다. 톡방에 붙여넣으세요.' : '자동 복사가 막혀 있습니다. 글을 길게 눌러 복사해 주세요.');
+};
+
+/* ---------- 사용법 ---------- */
+function openHelp() {
+  const c = (g, t, k = '') => `<span class="chip${k ? ' ' + k : ''}" ${col(g)}><b>${t}</b></span>`;
+  const colors = [[c('생방', '생방'), '11시 생방송, 출연자 섭외 완료'], [c('생방', '생방', 'soft'), '출연자 섭외 전'], [c('녹화', '녹화'), '그날 하는 녹화'], [c('녹화', '녹방예정', 'plan'), '녹화해 둔 것으로 방송할 날'], [c('방송없음', '방송없음'), '녹화가 끝나 생방이 없는 날'], [c('녹음', '녹음'), '그날 하는 녹음'], [c('녹음', '녹음필요', 'need'), '주말 방송분, 아직 녹음 전'], [c('완료', '완료'), '녹화나 녹음이 끝남'], [c('기타', '리허설'), '리허설, 세트설치 등'], [c('생방', '생방', 'past'), '이미 지난 방송']];
+  const li = a => `<ol>${a.map(x => `<li>${x}</li>`).join('')}</ol>`, ul = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const all = [
+    ['달력 색 보는 법', `<div class="hc">${colors.map(x => `${x[0]}<span>${x[1]}</span>`).join('')}</div>`],
+    ['하루 일정 보기', li(['달력에서 날짜를 누릅니다.', '<b>세부내용 보기</b>를 누르면 기술팀, 세트팀, 비고가 나옵니다.', '다른 달은 위쪽 ◀ ▶로 넘깁니다.'])],
+    ['바뀐 일정 확인하기', ul(['일정이 바뀌면 위에 <b>바뀐 일정</b> 알림이 뜨고 달력에서 깜빡입니다.', '그 날짜를 누르면 무엇이 바뀌었는지 보이고 깜빡임이 사라집니다.', '알림은 앱을 열었을 때 보입니다. 폰이 울리지는 않습니다.'])],
+    ['공지 문구를 카톡에 보내기', li(['날짜를 누르고 <b>이 날 공지 문구 만들기</b>를 누릅니다.', '하루, 한 주, 한 달 중에서 고릅니다.', '<b>복사하기</b>를 누르고 카톡방에 붙여넣습니다.']) + '<p>한 주와 한 달 공지에는 주말 녹음이 들어가지 않습니다.</p>'],
+    ['폰 홈 화면에 추가하기', '<p><b>갤럭시</b> 크롬에서 열고 오른쪽 위 ⋮ → 홈 화면에 추가</p><p><b>아이폰</b> 사파리에서 열고 공유 버튼 → 홈 화면에 추가</p><p>카톡에서 바로 열린 화면이면 먼저 크롬이나 사파리로 여세요.</p>']];
+  const edit = [
+    ['일정 추가하기', li(['날짜를 누르고 <b>+ 일정 추가</b>를 누릅니다.', '구분을 고릅니다. 리허설, 세트설치 등은 <b>직접 입력</b>을 누르고 제목을 적습니다.', '시작시간을 고릅니다. 종료는 자동으로 1시간 뒤이고, <b>종료시간 추가</b>로 바꿀 수 있습니다.', '출연자가 정해졌으면 <b>섭외 완료</b>를 누르고 이름을 적습니다.', '필요한 내용을 적고 저장합니다.'])],
+    ['녹화·녹음의 방송일 고르기', ul(['언제 방송할 녹화인지 하루를 고릅니다.', '회색은 고를 수 없는 날입니다. 누르면 이유가 나옵니다.', '주제가 적힌 주말을 고르면 그 일정에 녹음 날짜가 합쳐집니다.'])],
+    ['녹화 완료와 방송없음', ul(['녹화는 끝나는 시각이 지나면 자동으로 완료되고, 그 방송일은 방송없음으로 바뀝니다.', '시간을 적지 않은 주말 녹음은 <b>녹음 완료하기</b>를 직접 누릅니다.', '녹화가 취소됐으면 세부내용에서 <b>완료 취소</b>를 누르거나 삭제합니다.'])],
+    ['수정, 날짜 변경, 삭제', ul(['<b>세부내용 보기 → 수정</b>에서 고칩니다. 삭제 버튼도 그 안에 있습니다.', '완료된 녹화는 카드에 <b>수정 · 날짜 변경</b>과 <b>삭제</b>가 바로 보입니다.', '날짜만 바꾸면 내용은 그대로 새 날짜로 옮겨집니다.'])],
+    ['섭외 리스트 구글시트와의 관계', ul(['섭외 리스트를 고치면 1분 안팎으로 앱에 반영됩니다. <b>새로고침</b>을 누르면 바로 반영됩니다.', '앱에서 고친 내용은 섭외 리스트에 들어가지 않습니다. 섭외가 바뀌면 섭외 리스트도 고쳐 주세요.', '기술팀, 세트팀, 비고, 리허설은 앱에만 적으면 됩니다.'])]];
+  const last = [['안 될 때', ul(['<b>개인코드가 맞지 않습니다</b> 담당자에게 코드를 다시 받으세요.', '<b>연결하지 못했습니다</b> 인터넷을 확인하고 새로고침을 누르세요.', '내용이 예전 것 같으면 새로고침을 누르세요.'])]];
+  $('helpWho').textContent = `${data.name} · ${data.canEdit ? '보기와 수정을 할 수 있습니다' : '보기와 공지 복사를 할 수 있습니다'}`;
+  $('helpList').innerHTML = [...all, ...(data.canEdit ? edit : []), ...last].map(([t, h], i) => `<details${i ? '' : ' open'}><summary>${t}</summary><div>${h}</div></details>`).join('');
+  $('help').showModal(); $('help').scrollTop = 0;
+}
+$('helpBtn').onclick = openHelp;
+$('helpClose').onclick = () => $('help').close();
+
+/* ---------- 처음 열 때 화면 안내 ---------- */
+let steps = [], at = 0, tourSel = '';
+const tourSeen = { get() { try { return !!localStorage.getItem('recTour') } catch { return true } }, set() { try { localStorage.setItem('recTour', '1') } catch {} } };
+const box = () => innerWidth < 900 ? $('sheet') : $('panel');
+/** 안내용으로 오늘 일정을 엽니다. 바뀐 일정의 확인 표시는 건드리지 않습니다 */
+function tourDay(on) {
+  if (innerWidth >= 900) return;
+  if (on && !$('sheet').open) { $('tour').close(); $('sheet').showModal(); $('sheet').scrollTop = 0; $('tour').showModal(); }
+  if (!on && $('sheet').open) $('sheet').close();
+}
+function startTour() {
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  const t = new Date(); tourSel = iso(t); sel = tourSel; month = new Date(t.getFullYear(), t.getMonth(), 1); fresh = []; render();
+  steps = [
+    { t: 'Culture Crunch에 오신 것을 환영합니다', p: '꼭 필요한 기능만 짧게 알려드리겠습니다.' },
+    { el: () => $('grid').querySelector(`[data-d="${tourSel}"]`), t: '날짜를 누르세요', p: '그날의 생방, 녹화, 녹음 일정이 열립니다. 동그라미가 오늘입니다.' },
+    { el: () => $('legend'), t: '색으로 구분합니다', p: '진한 빨강은 섭외가 끝난 생방, 초록은 녹화, 회색은 방송이 없는 날입니다.' },
+    { el: () => $('next'), t: '다른 달 보기', p: '화살표로 달을 넘깁니다. 오늘을 누르면 이번 달로 돌아옵니다.' },
+    ...(on(tourSel).length + (plan(tourSel).auto ? 1 : 0) ? [{ day: true, el: () => box().querySelector('[data-a=notice]'), t: '공지 문구 만들기', p: '그날 일정을 글로 정리해 줍니다. 복사해서 카톡방에 붙여넣으면 됩니다.' }] : []),
+    ...(data.canEdit ? [{ day: true, el: () => box().querySelector('[data-a=new]'), t: '일정 추가', p: '녹화, 녹음, 리허설 등을 여기서 넣습니다. 수정과 삭제는 일정의 세부내용 보기 안에 있습니다.' }] : []),
+    { alarm: true, el: () => $('alarm'), t: '바뀐 일정 알림', p: '일정이 바뀌면 여기에 뜨고 달력에서 깜빡입니다. 그 날짜를 누르면 사라집니다.' },
+    { el: () => $('helpBtn'), t: '더 궁금하면 사용법', p: '자세한 설명은 여기 있습니다. 이 안내도 다시 볼 수 있습니다.' }
+  ];
+  at = 0; $('tour').showModal(); step();
+}
+function step() {
+  const s = steps[at];
+  tourDay(!!s.day);
+  if (s.alarm) { $('alarm').hidden = false; $('alarm').textContent = changes.length ? $('alarm').textContent : '바뀐 일정 2건 · 눌러서 보기 (예시)'; } else alarm();
+  $('tipT').textContent = s.t; $('tipP').textContent = s.p; $('tipN').textContent = `${at + 1} / ${steps.length}`;
+  $('tipPrev').hidden = !at; $('tipSkip').hidden = at === steps.length - 1;
+  $('tipNext').textContent = at === steps.length - 1 ? '시작하기' : '다음';
+  s.el?.()?.scrollIntoView({ block: s.day ? 'nearest' : 'center' });
+  place(); $('tipNext').focus({ preventScroll: true });
+}
+function place() {
+  const el = steps[at]?.el?.(), tip = $('tip'), sp = $('spot'), ar = $('arrow'), W = innerWidth, H = innerHeight, tw = tip.offsetWidth, th = tip.offsetHeight;
+  ar.hidden = !el; sp.classList.toggle('none', !el);
+  if (!el) { Object.assign(sp.style, { left: W / 2 + 'px', top: H / 2 + 'px', width: 0, height: 0 }); Object.assign(tip.style, { left: (W - tw) / 2 + 'px', top: (H - th) / 2 + 'px' }); return; }
+  const q = el.getBoundingClientRect(), g = 5, below = q.bottom + th + 26 < H || q.top < th + 26;
+  Object.assign(sp.style, { left: q.left - g + 'px', top: q.top - g + 'px', width: q.width + g * 2 + 'px', height: q.height + g * 2 + 'px' });
+  const cx = q.left + q.width / 2, left = Math.max(10, Math.min(cx - tw / 2, W - tw - 10));
+  Object.assign(tip.style, { left: left + 'px', top: (below ? Math.min(q.bottom + 20, H - th - 8) : q.top - th - 20) + 'px' });
+  ar.className = below ? 'up' : 'down'; ar.style.left = Math.max(18, Math.min(cx - left, tw - 18)) + 'px';
+}
+function endTour() { tourSeen.set(); steps = []; $('tour').close(); if ($('sheet').open) $('sheet').close(); alarm(); scrollTo(0, 0); }
+$('tipNext').onclick = () => { if (at >= steps.length - 1) return endTour(); at++; step(); };
+$('tipPrev').onclick = () => { if (at) { at--; step(); } };
+$('tipSkip').onclick = endTour;
+$('tour').oncancel = e => { e.preventDefault(); endTour(); };
+$('tourAgain').onclick = startTour;
+addEventListener('resize', () => { if ($('tour').open && steps.length) place(); });
+
+/* ---------- 버튼 ---------- */
+$('grid').onclick = e => { const b = e.target.closest('.day'); if (!b) return; openDay(b.dataset.d); if (innerWidth >= 900) $('grid').querySelector(`[data-d="${sel}"]`)?.focus({ preventScroll: true }); };
+$('sheet').onclick = $('panel').onclick = e => {
+  if (e.target === $('sheet') && e.clientY < $('sheet').getBoundingClientRect().top) return $('sheet').close();
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const x = data.items.find(i => i.id === b.dataset.id);
+  ({ close: () => $('sheet').close(), more: () => { opened.has(x.id) ? opened.delete(x.id) : opened.add(x.id); render(); }, notice: () => openNotice(), notice1: () => openNotice(x), new: () => openEdit(), done: () => toggleDone(x, b), kill: () => kill(x, b), live: () => openEdit(null, { 구분: '생방', 시작: ON, 종료: OFF, ...(fixed(sel) ? {} : { 섭외: '완료' }) }),
+    pre: () => { const t = iso(new Date()), w = toDate(sel).getDay(); openEdit(null, { 구분: w % 6 ? '녹화' : '녹음', 녹화일: t < sel ? t : sel, 방송일: sel }); }, edit: () => openEdit(x) })[b.dataset.a]();
+};
+const move = n => { fresh = []; month = new Date(month.getFullYear(), month.getMonth() + n, 1); const t = new Date(); sel = t.getFullYear() === month.getFullYear() && t.getMonth() === month.getMonth() ? iso(t) : iso(month); render(); };
+$('prev').onclick = () => move(-1); $('next').onclick = () => move(1);
+$('sheet').addEventListener('close', () => { if (fresh.length) { fresh = []; render(); } });
+$('todayBtn').onclick = () => { fresh = []; const t = new Date(); month = new Date(t.getFullYear(), t.getMonth(), 1); sel = iso(t); render(); };
+$('reload').onclick = () => load('btn');
+$('logout').onclick = () => { seq++; loading = false; store.set(''); code = ''; $('code').value = ''; showLogin(); };
+$('login').onsubmit = async e => { e.preventDefault(); code = $('code').value.trim(); const b = e.target.querySelector('button'); b.disabled = true; b.textContent = '확인 중'; await load(true); b.disabled = false; b.textContent = '들어가기'; };
+
+const active = () => !document.hidden && !$('app').hidden && !document.querySelector('dialog[open]');
+setInterval(() => active() && load(), 45000);
+document.addEventListener('visibilitychange', () => active() && load());
+code = store.get() || '';
+// 공유 링크: 앱주소#개인코드 로 열면 바로 들어갑니다
+if (location.hash.length > 6) {
+  const h = decodeURIComponent(location.hash.slice(1)).trim(); let was = '';
+  try { was = localStorage.getItem('recLink'); localStorage.setItem('recLink', h); } catch {}
+  if (h !== was || !code) code = h;
+  // 아이폰은 홈 화면 앱의 저장공간이 사파리와 달라서, 주소에 코드를 남겨야 홈 화면에서도 바로 열립니다
+  if (!/iPhone|iPad/.test(navigator.userAgent)) history.replaceState(null, '', location.pathname + location.search);
+}
+if (DEMO || code) load(); else showLogin();
+</script>
+</body>
+</html>
