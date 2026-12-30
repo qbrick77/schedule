@@ -176,7 +176,7 @@ del{color:var(--sub)}
 #helpList ol+p{margin:8px 0 0}
 .hc{display:grid;grid-template-columns:76px 1fr;gap:7px 11px;align-items:center}
 .hc .chip{text-align:center;font-size:13px;padding:3px 2px}
-@media(max-width:480px){header{gap:6px;padding-left:12px;padding-right:12px}header .who{display:none}header button{padding:0 8px;font-size:12.5px}}
+@media(max-width:480px){header{gap:6px;padding-left:12px;padding-right:12px}header button{padding:0 8px;font-size:12.5px}}
 #tour{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;background:transparent;border-radius:0;overflow:hidden}
 #tour::backdrop{background:transparent}
 #spot{position:fixed;border-radius:14px;box-shadow:0 0 0 3px #ffb347,0 0 0 9999px rgba(15,28,20,.72);transition:left .25s,top .25s,width .25s,height .25s;pointer-events:none}
@@ -192,6 +192,9 @@ del{color:var(--sub)}
 #arrow.up{top:-21px;border-bottom-color:#fff}
 #arrow.down{bottom:-21px;border-top-color:#fff}
 @media(prefers-reduced-motion:reduce){#spot{transition:none}}
+.ttl{flex:1;min-width:0;display:flex;align-items:baseline;gap:12px}
+.ttl h1{flex:none}
+@media(max-width:480px){.ttl{display:block}.ttl .who{display:block;font-size:12.5px;line-height:1.3}}
 #panel{display:none}
 @media(min-width:900px){
 main{grid-template-columns:minmax(0,1.9fr) minmax(330px,1fr);align-items:start;padding:18px 16px}
@@ -213,7 +216,7 @@ main{grid-template-columns:minmax(0,1.9fr) minmax(330px,1fr);align-items:start;p
 </form>
 
 <div id="app" hidden>
-  <header><h1>Culture <span>Crunch</span></h1><span class="who" id="who"></span><button id="helpBtn">사용법</button><button id="reload">새로고침</button><button id="logout">나가기</button></header>
+  <header><div class="ttl"><h1>Culture <span>Crunch</span></h1><span class="who" id="who"></span></div><button id="helpBtn">사용법</button><button id="reload">새로고침</button><button id="logout">나가기</button></header>
   <div class="note" id="note" hidden></div>
   <button id="alarm" hidden></button>
   <main>
@@ -304,7 +307,7 @@ async function load(manual) {
     track();
     store.set(code);
     $('login').hidden = true; $('app').hidden = false;
-    $('who').textContent = r.name + (r.canEdit ? '' : ' · 보기');
+    $('who').textContent = (r.name ? r.name + '님' : '') + (r.canEdit ? ' · 수정 가능' : ' · 보기');
     note(DEMO ? '미리보기 화면입니다. 입력한 내용은 저장되지 않습니다.' : r.bad.length ? `시트 ${r.bad.join(', ')}행의 녹화일을 읽을 수 없어 달력에서 빠졌습니다. 예: 2027-01-05` : r.sync?.error ? '섭외 리스트 연동 오류: ' + r.sync.error : '');
     render(); alarm();
     if (changes.length > lastCount) toast(`새로 바뀐 일정이 ${changes.length}건 있습니다.`);
@@ -787,7 +790,7 @@ function startTour() {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   const t = new Date(); tourSel = iso(t); sel = tourSel; month = new Date(t.getFullYear(), t.getMonth(), 1); fresh = []; render();
   steps = [
-    { t: 'Culture Crunch에 오신 것을 환영합니다', p: '꼭 필요한 기능만 짧게 알려드리겠습니다.' },
+    { t: data.name ? `${data.name}님, 환영합니다` : 'Culture Crunch에 오신 것을 환영합니다', p: '이름이 다르면 링크를 준 담당자에게 알려 주세요. 꼭 필요한 기능만 짧게 알려드리겠습니다.' },
     { el: () => $('grid').querySelector(`[data-d="${tourSel}"]`), t: '날짜를 누르세요', p: '그날의 생방, 녹화, 녹음 일정이 열립니다. 동그라미가 오늘입니다.' },
     { el: () => $('legend'), t: '색으로 구분합니다', p: '진한 빨강은 섭외가 끝난 생방, 초록은 녹화, 회색은 방송이 없는 날입니다.' },
     { el: () => $('next'), t: '다른 달 보기', p: '화살표로 달을 넘깁니다. 오늘을 누르면 이번 달로 돌아옵니다.' },
